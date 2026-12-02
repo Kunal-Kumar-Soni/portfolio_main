@@ -15,7 +15,7 @@ export type ProjectsCardInfoType = {
 export const projectsCardInfo: ProjectsCardInfoType[] = [
   {
     id: 1,
-    title: "Cloud Storage App",
+    title: "StorageApp",
     name: "storageapp",
     description:
       "A full-stack cloud storage platform that allows users to securely upload, manage, and access their files with scalable storage powered by AWS S3. Features subscription-based storage plans, payment integration with Razorpay, and automated CI/CD deployments.",

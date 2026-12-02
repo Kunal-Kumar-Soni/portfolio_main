@@ -19,7 +19,7 @@ export type ProjectsInfoType = {
 export const projectInfos: ProjectsInfoType[] = [
   {
     id: 3,
-    title: "Cloud Storage App",
+    title: "StorageApp",
     name: "storageapp",
     bio: "Cloud storage platform with secure file management, subscription-based storage, and automated deployments",
 
