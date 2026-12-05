@@ -15,7 +15,7 @@ export const experienceInfo: ExperienceType[] = [
     company: "Freelance",
     role: "Frontend Developer",
     status: "not",
-    duration: "Jan 2026 - APR 2026",
+    duration: "Jan 2026 - Apr 2026",
     location: "Remote",
     technologies: ["react", "nextjs", "typescript", "tailwind", "firebase"],
     points: [
