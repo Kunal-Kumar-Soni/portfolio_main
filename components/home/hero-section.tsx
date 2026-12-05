@@ -40,16 +40,14 @@ export default function HeroSection() {
           }}
           className="relative h-40 overflow-hidden rounded-3xl sm:h-60"
         >
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="auto"
-            className="absolute inset-0 h-full w-full object-cover"
-          >
-            <source src="/logo/itachi.mp4" type="video/mp4" />
-          </video>
+          <Image
+            src="/logo/Sonic-Animated-Cover.gif"
+            alt=""
+            fill
+            unoptimized
+            loading="eager"
+            className="object-cover"
+          />
 
           {/* Subtle overlay */}
           <div className="pointer-events-none absolute inset-0 bg-black/5" />
@@ -76,16 +74,17 @@ export default function HeroSection() {
               delay: 0.15,
               ease,
             }}
-            className="absolute -top-15 left-5 sm:left-8"
+            className="absolute -top-15 left-5 sm:left-8 md:-top-18 lg:-top-20"
           >
             <div className="border-background bg-background rounded-full border-2 shadow-lg">
               <Image
                 priority
                 src="/logo/logo.jpg"
                 alt="Kunal Kumar Soni"
-                width={105}
-                height={105}
-                className="size-24 rounded-full object-cover"
+                width={128}
+                height={128}
+                sizes="(min-width: 1024px) 128px, (min-width: 768px) 120px, 96px"
+                className="size-24 rounded-full object-cover md:size-30 lg:size-32"
               />
             </div>
           </motion.div>
