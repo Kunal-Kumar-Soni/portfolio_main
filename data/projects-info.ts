@@ -49,6 +49,7 @@ export const projectInfos: ProjectsInfoType[] = [
         "Razorpay integration for subscription payments.",
         "Storage quota management based on the user's subscription.",
         "Cloud-hosted frontend with a separately deployed backend.",
+        "Trash bin to restore or permanently delete files and folders, with breadcrumb navigation for nested folders.",
       ],
 
       Challenges: [

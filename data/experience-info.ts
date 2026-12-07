@@ -12,16 +12,16 @@ export type ExperienceType = {
 export const experienceInfo: ExperienceType[] = [
   {
     id: 1,
-    company: "Freelance",
+    company: "Freelancing",
     role: "Frontend Developer",
     status: "not",
     duration: "Jan 2026 - Apr 2026",
     location: "Remote",
     technologies: ["react", "nextjs", "typescript", "tailwind", "firebase"],
     points: [
-      "Developed 3+ responsive web applications using Next.js and React, improving UI performance and user experience.",
+      "Built responsive web applications for clients using Next.js and React, with layouts for mobile and desktop.",
       "Integrated REST APIs and authentication systems, handling dynamic data and real-world application logic.",
-      "Built reusable and scalable component structures, reducing development time by 25–30%.",
+      "Built reusable and scalable components to improve code maintainability and development efficiency.",
     ],
   },
   {
@@ -33,9 +33,9 @@ export const experienceInfo: ExperienceType[] = [
     location: "Remote",
     technologies: ["react", "nextjs", "typescript", "tailwind"],
     points: [
-      "Built 10+ reusable UI components for an LMS platform using React and Next.js.",
+      "Built reusable UI components for an LMS platform using React and Next.js.",
       "Improved usability by applying clean architecture and modern UI/UX practices.",
-      "Collaborated on real-world features and contributed to frontend performance optimization.",
+      "Worked with the team to develop LMS features and improve frontend performance.",
     ],
   },
   {

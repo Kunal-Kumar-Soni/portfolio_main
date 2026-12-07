@@ -10,7 +10,7 @@ import { Separator } from "../ui/separator";
 
 const ResumeSection = () => {
   const url =
-    "https://drive.google.com/file/d/1EdgQVvZM4NNTAcbZwpAyqzj2ZVEHzJZQ/view?usp=sharing";
+    "https://drive.google.com/file/d/16wdwIdcXz138cl117twAiDnuuvy0kWNY/view?usp=sharing";
   return (
     <section className="mx-auto max-w-3xl px-4">
       <div className="mb-10">
@@ -33,7 +33,7 @@ const ResumeSection = () => {
         </Button>
 
         <Button variant={"secondary"} asChild>
-          <Link href="/resume.pdf" download>
+          <Link href="/Kunal's_Resume.pdf" download>
             <Download size={16} />
             Download
           </Link>
