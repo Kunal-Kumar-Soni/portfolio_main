@@ -24,7 +24,7 @@ export const projectInfos: ProjectsInfoType[] = [
     bio: "Cloud storage platform with secure file management, subscription-based storage, and automated deployments",
 
     projectMeta: {
-      Timeline: "Ongoing",
+      Timeline: "60 Days",
       Role: "Full Stack Developer",
       Team: "Solo",
       Status: "Deployed",

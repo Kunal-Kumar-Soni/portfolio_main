@@ -10,7 +10,7 @@ import { Separator } from "../ui/separator";
 
 const ResumeSection = () => {
   const url =
-    "https://drive.google.com/file/d/16wdwIdcXz138cl117twAiDnuuvy0kWNY/view?usp=sharing";
+    "https://drive.google.com/file/d/1zyaEXZu0_kclSSIwyCvwejhOGd_RMt1R/view?usp=sharing";
   return (
     <section className="mx-auto max-w-3xl px-4">
       <div className="mb-10">
