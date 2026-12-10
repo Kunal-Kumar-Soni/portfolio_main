@@ -47,7 +47,7 @@ function TooltipContent({
         data-slot="tooltip-content"
         sideOffset={sideOffset}
         className={cn(
-          "data-[side=left]:slide-in-from-right-2 data-[side=top]:slide-in-from-bottom-2 bg-primary data-[side=bottom]:slide-in-from-top-2 data-[side=right]:slide-in-from-left-2 font-hankenGrotesk text-primary-foreground animate-in data-[state=closed]:animate-out fade-in-0 zoom-in-95 data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 z-50 overflow-hidden rounded-md px-3 py-1.5 text-xs",
+          "bg-primary font-hankenGrotesk text-primary-foreground motion-safe:animate-in motion-safe:fade-in-0 motion-safe:zoom-in-95 motion-safe:data-[side=bottom]:slide-in-from-top-1 motion-safe:data-[side=left]:slide-in-from-right-1 motion-safe:data-[side=right]:slide-in-from-left-1 motion-safe:data-[side=top]:slide-in-from-bottom-1 motion-safe:data-[state=closed]:animate-out motion-safe:data-[state=closed]:fade-out-0 z-50 overflow-hidden rounded-md px-3 py-1.5 text-xs motion-safe:duration-140 motion-safe:ease-out motion-safe:data-[state=closed]:duration-75",
           className,
         )}
         {...props}

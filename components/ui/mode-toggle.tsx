@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect } from "react";
-import { ImSun } from "react-icons/im";
-import { RxMoon } from "react-icons/rx";
+import { useCallback, useEffect } from "react";
 
 import { useTheme } from "next-themes";
+
+import { Moon, Sun } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 
@@ -16,11 +16,11 @@ import {
 } from "./tooltip";
 
 export function ModeToggle() {
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
 
-  const handleMode = () => {
-    setTheme(theme === "dark" ? "light" : "dark");
-  };
+  const handleMode = useCallback(() => {
+    setTheme(resolvedTheme === "dark" ? "light" : "dark");
+  }, [resolvedTheme, setTheme]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -35,7 +35,7 @@ export function ModeToggle() {
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [theme]);
+  }, [handleMode]);
 
   return (
     <TooltipProvider>
@@ -44,16 +44,26 @@ export function ModeToggle() {
           <Button
             variant="ghost"
             type="button"
-            size="icon"
-            className="group hover:bg-accent/50 size-9 cursor-pointer rounded-full hover:shadow-none"
+            size="icon-sm"
+            aria-label="Toggle color theme"
+            aria-keyshortcuts="Control+D"
+            className="border-border bg-muted/45 text-muted-foreground hover:border-foreground/20 hover:bg-accent hover:text-accent-foreground cursor-pointer rounded-xl border motion-safe:active:scale-95 sm:size-9"
             onClick={handleMode}
           >
-            <ImSun className="text-muted-foreground group-hover:text-primary hidden size-4 transition-colors dark:block" />
-            <RxMoon className="text-muted-foreground group-hover:text-primary size-4 transition-colors dark:hidden" />
+            <Sun
+              aria-hidden="true"
+              className="hidden size-4 dark:block"
+              strokeWidth={1.8}
+            />
+            <Moon
+              aria-hidden="true"
+              className="size-4 dark:hidden"
+              strokeWidth={1.8}
+            />
           </Button>
         </TooltipTrigger>
         <TooltipContent side="bottom" className="py-2">
-          Toggle Mode{" "}
+          Toggle theme{" "}
           <span className="bg-background/20 rounded px-1.5 py-0.5 text-[12px] font-medium">
             Ctrl
           </span>{" "}

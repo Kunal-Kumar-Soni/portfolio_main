@@ -6,6 +6,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --ease-portfolio: cubic-bezier(0.2, 0.65, 0.3, 1);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-hankenGrotesk: var(--font-hankenGrotesk);
@@ -50,6 +51,8 @@
 :root {
   --radius: 0.625rem;
   --background: oklch(1 0 0);
+  --background-halo: rgb(68 106 177 / 17%);
+  --background-edge: rgb(33 97 155 / 6%);
   --foreground: oklch(0.141 0.005 285.823);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.141 0.005 285.823);
@@ -84,6 +87,8 @@
 
 .dark {
   --background: oklch(0.141 0.005 285.823);
+  --background-halo: rgb(46 96 188 / 25%);
+  --background-edge: rgb(39 113 155 / 11%);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.21 0.006 285.885);
   --card-foreground: oklch(0.985 0 0);
@@ -122,6 +127,129 @@
   }
   body {
     @apply bg-background text-foreground;
+    background-image:
+      radial-gradient(
+        ellipse 50rem 31rem at 50% 0,
+        var(--background-halo),
+        transparent 100%
+      ),
+      radial-gradient(
+        ellipse 32rem 35rem at 100% 65%,
+        var(--background-edge),
+        transparent 100%
+      ),
+      radial-gradient(
+        ellipse 38rem 25rem at 0 100%,
+        var(--background-edge),
+        transparent 100%
+      );
+  }
+}
+
+@keyframes portfolio-enter {
+  from {
+    opacity: var(--enter-opacity, 0.65);
+    translate: var(--enter-x, 0) var(--enter-y, 30px);
+    scale: var(--enter-scale, 1);
+    rotate: var(--enter-rotation, 0deg);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+
+@layer components {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-hero-enter],
+    [data-content-enter],
+    [data-revealed="true"] {
+      animation: portfolio-enter var(--enter-duration, 440ms)
+        var(--ease-portfolio) var(--enter-delay, 0ms) backwards;
+    }
+
+    [data-hero-enter] {
+      --enter-duration: 440ms;
+      --enter-y: 32px;
+    }
+
+    [data-hero-enter="banner"] {
+      --enter-duration: 500ms;
+      --enter-opacity: 0.4;
+      --enter-scale: 0.98;
+    }
+
+    [data-hero-enter="avatar"] {
+      --enter-delay: 70ms;
+      --enter-y: 36px;
+      --enter-scale: 0.94;
+      --enter-rotation: -4deg;
+    }
+
+    [data-hero-enter="heading"] {
+      --enter-delay: 110ms;
+      --enter-rotation: 1.5deg;
+    }
+
+    [data-hero-enter="socials"] {
+      --enter-delay: 145ms;
+      --enter-x: 14px;
+      --enter-y: 8px;
+    }
+
+    [data-hero-enter="actions"] {
+      --enter-delay: 165ms;
+      --enter-y: 22px;
+      --enter-opacity: 0.86;
+    }
+
+    [data-hero-enter="divider"] {
+      --enter-delay: 190ms;
+      --enter-y: 0px;
+      --enter-scale: 0.84 1;
+    }
+
+    [data-hero-enter="bio"] {
+      --enter-delay: 220ms;
+      --enter-rotation: 0.75deg;
+    }
+
+    [data-content-enter],
+    [data-reveal-variant="content"] {
+      --enter-duration: 420ms;
+      --enter-y: 26px;
+      --enter-opacity: 0.76;
+    }
+
+    [data-content-enter="media"] {
+      --enter-delay: 55ms;
+      --enter-scale: 0.99;
+    }
+
+    [data-content-enter="body"] {
+      --enter-delay: 105ms;
+    }
+  }
+}
+
+.portfolio-marquee[data-offscreen="true"] .rfm-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-marquee .rfm-marquee-container {
+    overflow-x: auto;
+  }
+
+  .portfolio-marquee .rfm-marquee {
+    animation: none;
+  }
+
+  .portfolio-marquee .rfm-marquee ~ .rfm-marquee,
+  .portfolio-marquee .rfm-initial-child-container ~ .rfm-child {
+    display: none;
   }
 }
 

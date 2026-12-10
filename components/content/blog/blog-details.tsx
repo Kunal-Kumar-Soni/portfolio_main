@@ -4,6 +4,7 @@ import { MdArrowBackIosNew } from "react-icons/md";
 import Image from "next/image";
 import Link from "next/link";
 
+import Reveal from "@/components/common/Revel";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { blogsInfo } from "@/data/blog-info";
@@ -22,7 +23,7 @@ const BlogDetails = ({ slug }: { slug: string }) => {
       <div className="mb-4 w-full">
         <Button asChild variant={"outline"} className="group cursor-pointer">
           <Link href={"/blog"}>
-            <MdArrowBackIosNew className="transition-all duration-200 group-hover:-translate-x-1" />
+            <MdArrowBackIosNew className="motion-safe:ease-portfolio motion-safe:transition-transform motion-safe:duration-180 motion-safe:group-hover:-translate-x-1" />
             blog
           </Link>
         </Button>
@@ -30,7 +31,10 @@ const BlogDetails = ({ slug }: { slug: string }) => {
 
       <div className="space-y-5">
         {/* Image section */}
-        <div className="relative aspect-video rounded-md shadow-md">
+        <div
+          data-content-enter="media"
+          className="relative aspect-video rounded-md shadow-md"
+        >
           <Image
             alt={blogsData.name}
             fill
@@ -41,7 +45,7 @@ const BlogDetails = ({ slug }: { slug: string }) => {
           />
         </div>
         {/* Content Section */}
-        <div className="mt-10 space-y-5">
+        <div data-content-enter="body" className="mt-10 space-y-5">
           <div className="flex gap-3">
             {blogsData.types.map((type) => (
               <span
@@ -71,8 +75,10 @@ const BlogDetails = ({ slug }: { slug: string }) => {
 
       <div className="space-y-10">
         {/* Overview Section*/}
-        {overviewKeys.map((key, i) => (
-          <BlogOverview key={i} title={key} data={blogsData.overview[key]} />
+        {overviewKeys.map((key) => (
+          <Reveal key={key} variant="content">
+            <BlogOverview title={key} data={blogsData.overview[key]} />
+          </Reveal>
         ))}
       </div>
     </div>

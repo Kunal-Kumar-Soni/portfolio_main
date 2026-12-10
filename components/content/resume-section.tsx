@@ -13,7 +13,7 @@ const ResumeSection = () => {
     "https://drive.google.com/file/d/1zyaEXZu0_kclSSIwyCvwejhOGd_RMt1R/view?usp=sharing";
   return (
     <section className="mx-auto max-w-3xl px-4">
-      <div className="mb-10">
+      <div data-content-enter="heading" className="mb-10">
         <h1 className="font-hankenGrotesk text-center text-4xl font-semibold tracking-tight sm:text-5xl">
           Resume
         </h1>
@@ -24,7 +24,10 @@ const ResumeSection = () => {
       <Separator className="my-10" />
 
       {/* Buttons */}
-      <div className="mb-6 flex items-end justify-end gap-3">
+      <div
+        data-content-enter="body"
+        className="mb-6 flex items-end justify-end gap-3"
+      >
         <Button asChild>
           <Link href={url} target="_blank" rel="noopener noreferrer">
             <ExternalLink size={16} />
@@ -41,13 +44,16 @@ const ResumeSection = () => {
       </div>
 
       {/* Resume PDF */}
-      <div className="group bg-secondary relative aspect-square overflow-hidden rounded-xl border shadow-sm">
+      <div
+        data-content-enter="media"
+        className="group bg-secondary relative aspect-square overflow-hidden rounded-xl border shadow-sm"
+      >
         <Image
           alt="Resume preview"
           fill
           src={resume}
           placeholder="blur"
-          className="object-contain p-4 transition-transform duration-300 group-hover:scale-[1.02]"
+          className="object-contain p-4 motion-safe:transition-transform motion-safe:duration-250 motion-safe:group-hover:scale-[1.02]"
           sizes="(max-width: 768px) calc(100vw - 2rem), 736px"
         />
       </div>

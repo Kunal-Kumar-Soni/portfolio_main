@@ -1,6 +1,7 @@
 "use client";
 
 import type { HTMLAttributes } from "react";
+import { useEffect, useRef } from "react";
 import type { MarqueeProps as FastMarqueeProps } from "react-fast-marquee";
 import FastMarquee from "react-fast-marquee";
 
@@ -8,12 +9,32 @@ import { cn } from "@/lib/utils";
 
 export type MarqueeProps = HTMLAttributes<HTMLDivElement>;
 
-export const Marquee = ({ className, ...props }: MarqueeProps) => (
-  <div
-    className={cn("relative w-full overflow-hidden", className)}
-    {...props}
-  />
-);
+export const Marquee = ({ className, ...props }: MarqueeProps) => {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element || !("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      element.dataset.offscreen = String(!entry.isIntersecting);
+    });
+
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      className={cn(
+        "portfolio-marquee relative w-full overflow-hidden",
+        className,
+      )}
+      {...props}
+    />
+  );
+};
 
 export type MarqueeContentProps = FastMarqueeProps;
 
@@ -42,7 +63,7 @@ export const MarqueeFade = ({
 }: MarqueeFadeProps) => (
   <div
     className={cn(
-      "from-background absolute top-0 bottom-0 z-10 h-full w-24 to-transparent",
+      "from-background pointer-events-none absolute top-0 bottom-0 z-10 h-full w-24 to-transparent motion-reduce:hidden",
       side === "left" ? "left-0 bg-linear-to-r" : "right-0 bg-linear-to-l",
       className,
     )}

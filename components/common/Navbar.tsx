@@ -1,43 +1,40 @@
-"use client";
+import Image from "next/image";
 import Link from "next/link";
 
 import { ModeToggle } from "../ui/mode-toggle";
 import { CommandCenter } from "./CommnadCenter";
-
-const DATA = [
-  { href: "/", label: "Home" },
-  { href: "/work", label: "Work" },
-  { href: "/blog", label: "Blog" },
-  { href: "/resume", label: "Resume" },
-];
+import NavbarLinks from "./NavbarLinks";
 
 const Navbar = () => {
   return (
-    <nav className="bg-background/80 border-border sticky top-0 z-50 w-full border-b backdrop-blur-lg">
-      <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-3">
-        {/* Links */}
-        <div className="flex items-center gap-6 text-sm font-semibold sm:gap-8">
-          {DATA.map((item) => (
-            <Link
-              key={item.label}
-              href={item.href}
-              className="group text-muted-foreground hover:text-foreground relative transition duration-200"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </div>
+    <header className="pointer-events-none sticky top-0 z-40 mx-auto w-full max-w-3xl px-2 pt-2.5 pb-1 sm:px-4 sm:pt-3">
+      <nav
+        aria-label="Main navigation"
+        className="bg-background border-border pointer-events-auto flex items-center justify-between gap-1 rounded-2xl border p-1.5 shadow-[0_8px_28px_-16px_rgba(0,0,0,0.38)] max-[359px]:px-1 sm:gap-4 sm:px-2.5 dark:shadow-black/65"
+      >
+        <Link
+          href="/"
+          aria-label="Kunal Kumar Soni, home"
+          className="ring-border focus-visible:outline-ring block shrink-0 rounded-full ring-1 focus-visible:outline-2 focus-visible:outline-offset-2"
+        >
+          <Image
+            src="/logo/logo.jpg"
+            alt=""
+            width={36}
+            height={36}
+            sizes="(min-width: 640px) 36px, 32px"
+            className="size-8 rounded-full object-cover sm:size-9"
+          />
+        </Link>
 
-        {/* Right side */}
-        <div className="flex items-center gap-2 sm:gap-3">
-          {/* Search */}
+        <NavbarLinks />
+
+        <div className="flex shrink-0 items-center gap-0.5 sm:gap-1.5">
           <CommandCenter />
-
-          {/* Theme Toggle */}
           <ModeToggle />
         </div>
-      </div>
-    </nav>
+      </nav>
+    </header>
   );
 };
 

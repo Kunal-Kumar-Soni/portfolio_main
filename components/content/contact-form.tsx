@@ -1,4 +1,5 @@
 "use client";
+
 import { useState } from "react";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { FaCheck } from "react-icons/fa";
@@ -38,7 +39,7 @@ export default function ContactForm() {
   return (
     <div className="mx-auto max-w-3xl px-4">
       {/* Header */}
-      <div className="mb-10">
+      <div data-content-enter="heading" className="mb-10">
         <h1 className="font-hankenGrotesk text-center text-4xl font-semibold tracking-tight sm:text-5xl">
           Contact
         </h1>
@@ -48,7 +49,7 @@ export default function ContactForm() {
       </div>
 
       {/* Form Card */}
-      <Card className="bg-background">
+      <Card data-content-enter="body" className="bg-background">
         {isSuccess ? (
           <CardContent className="flex scale-100 flex-col items-center justify-center py-14 text-center opacity-100">
             <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-500">

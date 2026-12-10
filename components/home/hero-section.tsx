@@ -1,12 +1,10 @@
-"use client";
-
 import { BsFillFileTextFill, BsPatchCheckFill } from "react-icons/bs";
 import { IoIosSend } from "react-icons/io";
 
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 
-import { motion } from "framer-motion";
+import { Braces, CreditCard, ShieldCheck, Workflow } from "lucide-react";
 
 import { Separator } from "@/components/ui/separator";
 import TechBadge from "@/components/ui/tech-badge";
@@ -14,66 +12,46 @@ import TechBadge from "@/components/ui/tech-badge";
 import { Button } from "../ui/button";
 import { LinksIcon } from "../ui/link-icon";
 
-const ease = [0.22, 1, 0.36, 1] as const;
+const practicalExperience = [
+  { icon: Braces, label: "REST API development" },
+  { icon: ShieldCheck, label: "Authentication integration" },
+  { icon: CreditCard, label: "Payment integration" },
+  { icon: Workflow, label: "GitHub Actions CI/CD" },
+];
 
 export default function HeroSection() {
-  const router = useRouter();
-
   return (
     <section className="mx-auto max-w-3xl space-y-6 px-4">
       <div className="w-full">
         {/* Cover */}
-        <motion.div
-          initial={{
-            opacity: 0,
-            y: 16,
-            scale: 0.98,
-          }}
-          animate={{
-            opacity: 1,
-            y: 0,
-            scale: 1,
-          }}
-          transition={{
-            duration: 0.7,
-            ease,
-          }}
+        <div
+          data-hero-enter="banner"
           className="relative h-40 overflow-hidden rounded-3xl sm:h-60"
         >
-          <Image
-            src="/logo/Sonic-Animated-Cover.gif"
-            alt=""
-            fill
-            unoptimized
-            loading="eager"
-            className="object-cover"
-          />
+          <picture className="relative block size-full">
+            <source
+              media="(prefers-reduced-motion: reduce)"
+              srcSet="/logo/sonic-cover-still.webp"
+            />
+            <Image
+              src="/logo/sonic-cover.webp"
+              alt=""
+              fill
+              unoptimized
+              loading="eager"
+              className="object-cover"
+            />
+          </picture>
 
           {/* Subtle overlay */}
           <div className="pointer-events-none absolute inset-0 bg-black/5" />
-        </motion.div>
+        </div>
 
         {/* Bottom content */}
         <div className="relative">
           {/* Profile */}
-          <motion.div
-            initial={{
-              opacity: 0,
-              y: 25,
-              scale: 0.9,
-              rotate: -4,
-            }}
-            animate={{
-              opacity: 1,
-              y: 0,
-              scale: 1,
-              rotate: 0,
-            }}
-            transition={{
-              duration: 0.6,
-              delay: 0.15,
-              ease,
-            }}
+          <div
+            data-hero-enter="avatar"
             className="absolute -top-15 left-5 sm:left-8 md:-top-18 lg:-top-20"
           >
             <div className="border-background bg-background rounded-full border-2 shadow-lg">
@@ -87,27 +65,11 @@ export default function HeroSection() {
                 className="size-24 rounded-full object-cover md:size-30 lg:size-32"
               />
             </div>
-          </motion.div>
+          </div>
 
           {/* Name + Title */}
-          <div className="flex justify-between pt-16 sm:justify-between">
-            <motion.div
-              initial={{
-                opacity: 0,
-                y: 20,
-                rotate: 2,
-              }}
-              animate={{
-                opacity: 1,
-                y: 0,
-                rotate: 0,
-              }}
-              transition={{
-                duration: 0.55,
-                delay: 0.25,
-                ease,
-              }}
-            >
+          <div className="flex justify-between pt-16">
+            <div data-hero-enter="heading">
               <h1 className="flex items-center gap-2 text-xl font-semibold sm:text-2xl">
                 Kunal Kumar Soni
                 <BsPatchCheckFill size={20} className="text-sky-400" />
@@ -116,112 +78,98 @@ export default function HeroSection() {
               <p className="text-muted-foreground mt-0.5 text-sm sm:text-base">
                 Full Stack Developer
               </p>
-            </motion.div>
+            </div>
 
             {/* Social Links */}
-            <motion.div
-              initial={{
-                opacity: 0,
-                x: 15,
-              }}
-              animate={{
-                opacity: 1,
-                x: 0,
-              }}
-              transition={{
-                duration: 0.5,
-                delay: 0.3,
-                ease,
-              }}
-            >
+            <div data-hero-enter="socials">
               <LinksIcon />
-            </motion.div>
+            </div>
           </div>
 
           {/* Buttons */}
-          <motion.div
-            initial={{
-              opacity: 0,
-              y: 18,
-            }}
-            animate={{
-              opacity: 1,
-              y: 0,
-            }}
-            transition={{
-              duration: 0.5,
-              delay: 0.35,
-              ease,
-            }}
-            className="mt-4 flex gap-4"
-          >
+          <div data-hero-enter="actions" className="mt-4 flex gap-4">
             {/* Resume Button */}
-            <Button
-              onClick={() => router.push("/resume")}
-              className="group cursor-pointer"
-            >
-              <div className="flex items-center">
-                <BsFillFileTextFill className="text-base transition-transform duration-300 group-hover:-rotate-20" />
+            <Button asChild className="group cursor-pointer">
+              <Link href="/resume">
+                <BsFillFileTextFill className="text-base motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:-rotate-20" />
                 <span className="ml-2">Resume / CV</span>
-              </div>
+              </Link>
             </Button>
 
             {/* Contact Button */}
             <Button
               variant="secondary"
-              onClick={() => router.push("/contact")}
+              asChild
               className="group cursor-pointer"
             >
-              <div className="flex items-center">
+              <Link href="/contact">
                 <span className="mr-2">Get in touch</span>
-                <IoIosSend className="text-base transition-transform duration-300 group-hover:rotate-45" />
-              </div>
+                <IoIosSend className="text-base motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:rotate-45" />
+              </Link>
             </Button>
-          </motion.div>
+          </div>
         </div>
       </div>
 
       {/* Separator */}
-      <motion.div
-        initial={{ opacity: 0, scaleX: 0.9 }}
-        animate={{ opacity: 1, scaleX: 1 }}
-        transition={{
-          duration: 0.5,
-          delay: 0.4,
-          ease,
-        }}
-      >
-        <Separator />
-      </motion.div>
+      <Separator data-hero-enter="divider" />
 
       {/* Description */}
-      <motion.p
-        initial={{
-          opacity: 0,
-          y: 20,
-          rotate: 1,
-          filter: "blur(4px)",
-        }}
-        animate={{
-          opacity: 1,
-          y: 0,
-          rotate: 0,
-          filter: "blur(0px)",
-        }}
-        transition={{
-          duration: 0.65,
-          delay: 0.45,
-          ease,
-        }}
-        className="text-muted-foreground line text-lg leading-9 tracking-wide"
+      <div
+        data-hero-enter="bio"
+        className="border-border bg-card grid overflow-hidden rounded-2xl border shadow-xs md:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]"
       >
-        Full Stack Developer building modern and scalable web applications with{" "}
-        <TechBadge tech="react" /> and <TechBadge tech="typescript" /> on the
-        frontend, and <TechBadge tech="nodejs" />, <TechBadge tech="express" />,{" "}
-        <TechBadge tech="mongodb" />, and <TechBadge tech="redis" /> on the
-        backend, with <TechBadge tech="aws" /> for cloud infrastructure and
-        deployment.
-      </motion.p>
+        <p className="text-muted-foreground px-4 py-4 text-base leading-8 text-pretty sm:px-5 sm:text-[1.0625rem] md:self-center md:py-5">
+          <strong className="text-foreground font-semibold md:block md:max-w-sm md:text-2xl md:leading-snug md:tracking-tight md:text-balance">
+            I build and deploy{" "}
+            <span className="md:whitespace-nowrap">
+              full-stack web applications
+            </span>
+          </strong>{" "}
+          <span className="md:sr-only">using</span>{" "}
+          <span className="md:border-border md:mt-3.5 md:flex md:flex-wrap md:items-center md:gap-1 md:border-t md:pt-3.5 md:[&_a]:gap-0.75 md:[&_a]:pr-1">
+            <span className="whitespace-nowrap">
+              <TechBadge tech="nodejs" />
+              <span className="md:sr-only">,</span>
+            </span>{" "}
+            <span className="whitespace-nowrap">
+              <TechBadge tech="express" />
+              <span className="md:sr-only">,</span>
+            </span>{" "}
+            <span className="whitespace-nowrap">
+              <TechBadge tech="mongodb" />
+              <span className="md:sr-only">,</span>
+            </span>{" "}
+            <span className="whitespace-nowrap">
+              <TechBadge tech="react" />
+              <span className="md:sr-only">,</span>
+            </span>{" "}
+            <span className="md:sr-only">and</span>{" "}
+            <span className="whitespace-nowrap">
+              <TechBadge tech="aws" />
+              <span className="md:sr-only">.</span>
+            </span>
+          </span>
+        </p>
+        <section
+          aria-labelledby="practical-experience-heading"
+          className="border-border bg-muted/40 border-t px-4 py-4 sm:px-5 md:border-t-0 md:border-l md:py-5"
+        >
+          <ul className="mt-2.5 space-y-1.5">
+            {practicalExperience.map(({ icon: Icon, label }) => (
+              <li
+                key={label}
+                className="text-foreground/85 flex items-center gap-2.5 text-sm leading-snug sm:text-[0.9375rem]"
+              >
+                <span className="border-border bg-background text-muted-foreground grid size-6 shrink-0 place-items-center rounded-md border">
+                  <Icon aria-hidden="true" className="size-3.5" />
+                </span>
+                {label}
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
     </section>
   );
 }

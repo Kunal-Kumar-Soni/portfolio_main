@@ -1,39 +1,40 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useEffect, useRef } from "react";
 
 interface RevealProps {
   children: React.ReactNode;
-  delay?: number;
   className?: string;
+  variant?: "content";
 }
 
-const Reveal = ({ children, delay = 0, className = "" }: RevealProps) => {
+let revealObserver: IntersectionObserver | undefined;
+
+const Reveal = ({ children, className, variant }: RevealProps) => {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element || !("IntersectionObserver" in window)) return;
+
+    const observer = (revealObserver ??= new IntersectionObserver(
+      (entries, observer) => {
+        for (const { isIntersecting, target } of entries) {
+          if (!isIntersecting) continue;
+          (target as HTMLDivElement).dataset.revealed = "true";
+          observer.unobserve(target);
+        }
+      },
+    ));
+
+    observer.observe(element);
+    return () => observer.unobserve(element);
+  }, []);
+
   return (
-    <motion.div
-      initial={{
-        opacity: 0,
-        y: 35,
-        rotateX: 5,
-      }}
-      whileInView={{
-        opacity: 1,
-        y: 0,
-        rotateX: 0,
-      }}
-      viewport={{
-        once: true,
-        amount: 0.15,
-      }}
-      transition={{
-        duration: 0.65,
-        delay,
-        ease: [0.22, 1, 0.36, 1],
-      }}
-      className={className}
-    >
+    <div ref={ref} className={className} data-reveal-variant={variant}>
       {children}
-    </motion.div>
+    </div>
   );
 };
 

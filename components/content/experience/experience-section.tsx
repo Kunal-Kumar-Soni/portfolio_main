@@ -1,18 +1,20 @@
-"use client";
-
+import ExperienceList from "@/components/common/ExperienceList";
 import Reveal from "@/components/common/Revel";
 import { Separator } from "@/components/ui/separator";
 import { experienceInfo } from "@/data/experience-info";
 
-import ExperienceOverview from "./experience-overview";
-
 const ExperienceSection = () => {
   return (
-    <div className="mx-auto max-w-3xl px-4">
-      {/* Heading */}
-      <Reveal>
+    <section
+      aria-labelledby="work-experience-heading"
+      className="mx-auto max-w-3xl px-4"
+    >
+      <Reveal variant="content">
         <div className="mb-10">
-          <h1 className="font-hankenGrotesk text-center text-4xl font-semibold tracking-tight sm:text-5xl">
+          <h1
+            id="work-experience-heading"
+            className="font-hankenGrotesk text-center text-4xl font-semibold tracking-tight sm:text-5xl"
+          >
             Work Experience
           </h1>
           <p className="text-muted-foreground mt-4 text-center text-lg">
@@ -22,18 +24,10 @@ const ExperienceSection = () => {
         </div>
       </Reveal>
 
-      {/* Experience Info */}
-      <div className="flex flex-col gap-8">
-        {experienceInfo.map((data) => {
-          return (
-            <Reveal key={data.id}>
-              <Separator className="mb-8" />
-              <ExperienceOverview data={data} />
-            </Reveal>
-          );
-        })}
-      </div>
-    </div>
+      <Separator className="my-10" />
+
+      <ExperienceList experiences={experienceInfo} />
+    </section>
   );
 };
 

@@ -25,7 +25,7 @@ export const LinksIcon = () => {
       link: "https://www.linkedin.com/in/kunal-kumar-soni",
       label: "LinkedIn",
     },
-    { icon: BsTwitterX, link: "https://x.com/kunalonstack", label: "X" },
+    { icon: BsTwitterX, link: "https://x.com/kunalcodes_", label: "X" },
     { icon: IoMail, link: "mailto:kunalcodes24@gmail.com", label: "Email" },
   ];
 
@@ -42,9 +42,9 @@ export const LinksIcon = () => {
                   href={link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group text-muted-foreground hover:text-foreground flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95"
+                  className="group text-muted-foreground hover:text-foreground flex items-center justify-center transition-[color,scale] duration-150 motion-safe:hover:scale-105 motion-safe:active:scale-95"
                 >
-                  <Icon className="size-5.5 transition-transform duration-200 group-hover:rotate-6 sm:size-6" />
+                  <Icon className="size-5.5 motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:rotate-6 sm:size-6" />
                 </Link>
               </TooltipTrigger>
 

@@ -13,7 +13,7 @@ const Container = ({
   return (
     <div
       className={cn(
-        `bg-background fill-mode-both font-hankenGrotesk text-foreground w-full pt-5 pb-10 ${className}`,
+        `fill-mode-both font-hankenGrotesk text-foreground w-full pt-5 pb-10 ${className}`,
       )}
       {...props}
     >

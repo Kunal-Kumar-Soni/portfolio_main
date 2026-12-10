@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Hanken_Grotesk } from "next/font/google";
 
-import BackToTop from "@/components/common/BackToTop";
 import Footer from "@/components/common/Footer";
 import { HapticHandler } from "@/components/common/HapticHandler";
 import Navbar from "@/components/common/Navbar";
@@ -146,12 +145,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      data-scroll-behavior="smooth"
-      suppressHydrationWarning
-      style={{ scrollBehavior: "smooth" }}
-    >
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${hankenGrotesk.variable} antialiased`}
         suppressHydrationWarning
@@ -169,7 +163,6 @@ export default function RootLayout({
           <HapticHandler />
           <Navbar />
           {children}
-          <BackToTop />
           <Reveal>
             <Quote />
           </Reveal>

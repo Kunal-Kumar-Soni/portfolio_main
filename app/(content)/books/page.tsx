@@ -1,7 +1,6 @@
 import { Metadata } from "next";
 
 import Container from "@/components/common/Container";
-import Reveal from "@/components/common/Revel";
 import BooksSection from "@/components/content/books/book-section";
 
 export const metadata: Metadata = {
@@ -11,9 +10,7 @@ export const metadata: Metadata = {
 const page = () => {
   return (
     <Container>
-      <Reveal>
-        <BooksSection />
-      </Reveal>
+      <BooksSection />
     </Container>
   );
 };

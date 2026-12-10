@@ -8,15 +8,15 @@ export const InspiredbyCard = ({
   item: InspirationCardPropsType;
 }) => {
   return (
-    <div className="bg-card border-border relative overflow-hidden rounded-xl border transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+    <div className="group bg-card border-border motion-safe:ease-portfolio relative overflow-hidden rounded-xl border hover:shadow-md motion-safe:transition-transform motion-safe:duration-200 motion-safe:hover:-translate-y-0.5">
       {/* Image */}
-      <div className="bg-muted relative aspect-2/3 w-full">
+      <div className="bg-muted relative aspect-2/3 w-full overflow-hidden">
         <Image
           src={item.image}
           alt={item.name}
           fill
           placeholder="blur"
-          className="object-cover"
+          className="motion-safe:ease-portfolio object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.035]"
           sizes="(max-width: 768px) calc(100vw - 2rem), 348px"
         />
       </div>

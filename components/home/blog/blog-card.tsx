@@ -1,10 +1,8 @@
-"use client";
-
 import { BsCalendar3 } from "react-icons/bs";
 import { FaArrowRightLong } from "react-icons/fa6";
 
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 import { blogCardInfoType } from "@/data/blog-card-info";
 
@@ -16,24 +14,21 @@ export default function BlogCard({
   image,
   types,
 }: blogCardInfoType) {
-  const router = useRouter();
   return (
-    <div className="group bg-card border-border gap-6 rounded-xl border transition-all hover:-translate-y-0.5 hover:shadow-md">
+    <div className="group bg-card border-border motion-safe:ease-portfolio gap-6 rounded-xl border hover:shadow-md motion-safe:transition-transform motion-safe:duration-180 motion-safe:hover:-translate-y-0.5">
       {/* Image */}
-      <div
-        onClick={() => router.push(`/blog/${name}`)}
-        className="relative aspect-16/10 w-full cursor-pointer overflow-hidden rounded-t-xl"
-        role="button"
+      <Link
+        href={`/blog/${name}`}
+        className="relative block aspect-16/10 w-full cursor-pointer overflow-hidden rounded-t-xl"
       >
         <Image
           src={image}
           alt={name}
           fill
-          priority
-          className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+          className="motion-safe:ease-portfolio object-cover motion-safe:transition-transform motion-safe:duration-250 motion-safe:group-hover:scale-105"
           sizes="(max-width: 768px) 100vw, 355px"
         />
-      </div>
+      </Link>
 
       {/* Content */}
       <div className="flex flex-1 flex-col justify-between p-6">
@@ -62,13 +57,13 @@ export default function BlogCard({
             <p className="tracking-tight">{createdAt}</p>
           </div>
 
-          <button
-            onClick={() => router.push(`/blog/${name}`)}
+          <Link
+            href={`/blog/${name}`}
             className="hover:text-primary inline-flex cursor-pointer items-center gap-2 font-medium hover:underline"
           >
             Read more
             <FaArrowRightLong size={14} />
-          </button>
+          </Link>
         </div>
       </div>
     </div>

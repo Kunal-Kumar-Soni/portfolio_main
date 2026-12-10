@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 
 import { Search } from "lucide-react";
 
+import { Button } from "@/components/ui/button";
 import {
   Command,
   CommandDialog,
@@ -40,32 +41,30 @@ export function CommandCenter() {
 
     window.addEventListener("keydown", handleKeyDown);
 
-    return () => removeEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex">
-        <button
-          onClick={() => setOpen(true)}
-          className="bg-muted/50 border-border text-muted-foreground hover:text-foreground hidden items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition active:scale-95 sm:flex"
+    <>
+      <Button
+        variant="ghost"
+        size="icon-sm"
+        type="button"
+        aria-label="Search portfolio"
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        aria-keyshortcuts="Control+K"
+        onClick={() => setOpen(true)}
+        className="border-border bg-muted/45 text-muted-foreground hover:border-foreground/20 hover:bg-accent hover:text-accent-foreground cursor-pointer gap-1.5 rounded-xl border motion-safe:active:scale-95 sm:h-9 sm:w-auto sm:px-2.5"
+      >
+        <Search aria-hidden="true" className="size-4" strokeWidth={1.8} />
+        <kbd
+          aria-hidden="true"
+          className="border-border/90 bg-background hidden rounded-md border px-1 py-0.5 font-sans text-[10px] leading-none font-medium whitespace-nowrap sm:inline-block"
         >
-          <Search size={14} />
-          <div className="flex gap-1">
-            <span className="bg-foreground/15 rounded px-1.5 py-0.5 text-[12px] font-medium">
-              Ctrl
-            </span>
-            <span className="bg-foreground/15 rounded px-1.5 py-0.5 text-[12px] font-medium">
-              K
-            </span>
-          </div>
-        </button>
-
-        {/* Mobile Button */}
-        <button onClick={() => setOpen(true)}>
-          <Search size={14} className="sm:hidden" />
-        </button>
-      </div>
+          Ctrl K
+        </kbd>
+      </Button>
 
       <CommandDialog open={open} onOpenChange={setOpen}>
         <Command>
@@ -99,6 +98,6 @@ export function CommandCenter() {
           </CommandList>
         </Command>
       </CommandDialog>
-    </div>
+    </>
   );
 }

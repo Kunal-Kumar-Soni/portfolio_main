@@ -5,6 +5,7 @@ import { MdArrowBackIosNew } from "react-icons/md";
 import Image from "next/image";
 import Link from "next/link";
 
+import Reveal from "@/components/common/Revel";
 import { projectInfos } from "@/data/projects-info";
 
 import { Button } from "../../ui/button";
@@ -22,14 +23,17 @@ const ProjectDetails = ({ slug }: { slug: string }) => {
       {/* back to home button */}
       <Button variant="outline" className="group mb-6 cursor-pointer" asChild>
         <Link href={"/"}>
-          <MdArrowBackIosNew className="transition-all duration-200 group-hover:-translate-x-1" />{" "}
+          <MdArrowBackIosNew className="motion-safe:ease-portfolio motion-safe:transition-transform motion-safe:duration-180 motion-safe:group-hover:-translate-x-1" />{" "}
           Back to Home
         </Link>
       </Button>
 
       <div className="space-y-5">
         {/* Image section */}
-        <div className="relative aspect-video rounded-md shadow-md">
+        <div
+          data-content-enter="media"
+          className="relative aspect-video rounded-md shadow-md"
+        >
           <Image
             alt={projectData.name}
             fill
@@ -40,7 +44,7 @@ const ProjectDetails = ({ slug }: { slug: string }) => {
           />
         </div>
         {/* Content Section */}
-        <div className="mt-10 space-y-5">
+        <div data-content-enter="body" className="mt-10 space-y-5">
           <h1 className="font-hankenGrotesk text-4xl font-bold md:text-5xl">
             {projectData.title}
           </h1>
@@ -50,11 +54,14 @@ const ProjectDetails = ({ slug }: { slug: string }) => {
         </div>
 
         {/* Project Meta */}
-        <div className="grid grid-cols-2 gap-5 md:grid-cols-4">
+        <Reveal
+          variant="content"
+          className="grid grid-cols-2 gap-5 md:grid-cols-4"
+        >
           {Object.entries(projectData.projectMeta).map(([key, value]) => (
             <div
               key={key}
-              className="bg-card rounded-xl border p-4 backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+              className="bg-card motion-safe:ease-portfolio rounded-xl border p-4 hover:shadow-sm motion-safe:transition-transform motion-safe:duration-180 motion-safe:hover:-translate-y-0.5"
             >
               <p className="text-muted-foreground text-[11px] tracking-widest uppercase">
                 {key}
@@ -64,10 +71,10 @@ const ProjectDetails = ({ slug }: { slug: string }) => {
               </p>
             </div>
           ))}
-        </div>
+        </Reveal>
 
         {/* Social Links */}
-        <div className="flex gap-3">
+        <Reveal variant="content" className="flex gap-3">
           <Button asChild>
             <Link
               href={projectData.socialLinks.liveDemo}
@@ -89,23 +96,23 @@ const ProjectDetails = ({ slug }: { slug: string }) => {
               Source Code
             </Link>
           </Button>
-        </div>
+        </Reveal>
       </div>
 
       <Separator className="my-10" />
 
-      <h1 className="font-hankenGrotesk mb-10 text-3xl font-bold md:text-4xl">
-        {projectData?.bio}
-      </h1>
+      <Reveal variant="content" className="mb-10">
+        <h1 className="font-hankenGrotesk text-3xl font-bold md:text-4xl">
+          {projectData?.bio}
+        </h1>
+      </Reveal>
 
       <div className="space-y-10">
         {/* Overview Section*/}
-        {overviewKeys.map((key, i) => (
-          <ProjectOverview
-            key={i}
-            title={key}
-            data={projectData?.overview[key]}
-          />
+        {overviewKeys.map((key) => (
+          <Reveal key={key} variant="content">
+            <ProjectOverview title={key} data={projectData?.overview[key]} />
+          </Reveal>
         ))}
       </div>
     </div>
