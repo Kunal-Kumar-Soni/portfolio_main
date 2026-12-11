@@ -51,8 +51,6 @@
 :root {
   --radius: 0.625rem;
   --background: oklch(1 0 0);
-  --background-halo: rgb(68 106 177 / 17%);
-  --background-edge: rgb(33 97 155 / 6%);
   --foreground: oklch(0.141 0.005 285.823);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.141 0.005 285.823);
@@ -87,8 +85,6 @@
 
 .dark {
   --background: oklch(0.141 0.005 285.823);
-  --background-halo: rgb(46 96 188 / 25%);
-  --background-edge: rgb(39 113 155 / 11%);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.21 0.006 285.885);
   --card-foreground: oklch(0.985 0 0);
@@ -127,22 +123,70 @@
   }
   body {
     @apply bg-background text-foreground;
-    background-image:
-      radial-gradient(
-        ellipse 50rem 31rem at 50% 0,
-        var(--background-halo),
-        transparent 100%
-      ),
-      radial-gradient(
-        ellipse 32rem 35rem at 100% 65%,
-        var(--background-edge),
-        transparent 100%
-      ),
-      radial-gradient(
-        ellipse 38rem 25rem at 0 100%,
-        var(--background-edge),
-        transparent 100%
+    isolation: isolate;
+  }
+
+  body::before {
+    --edge-glow: color-mix(in srgb, var(--foreground) 4%, transparent);
+    position: fixed;
+    inset-block: 0;
+    inset-inline: max(0.4375rem, calc((100% - var(--container-3xl)) / 2));
+    z-index: -1;
+    pointer-events: none;
+    content: "";
+    border-inline: 1px solid
+      color-mix(in srgb, var(--foreground) 15%, transparent);
+    background-image: linear-gradient(
+      90deg,
+      var(--edge-glow),
+      transparent 8px calc(100% - 8px),
+      var(--edge-glow)
+    );
+    mask-image: linear-gradient(transparent, black 13% 87%, transparent);
+  }
+
+  @media (width >= 56rem) {
+    body::after {
+      --gutter-width: calc((100% - var(--container-3xl)) / 2 - 1rem);
+      --gutter-line: color-mix(in srgb, var(--foreground) 4%, transparent);
+      --gutter-spacing: 40px;
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      content: "";
+      background-image:
+        repeating-linear-gradient(
+          45deg,
+          var(--gutter-line) 0 1px,
+          transparent 1px var(--gutter-spacing)
+        ),
+        repeating-linear-gradient(
+          -45deg,
+          var(--gutter-line) 0 1px,
+          transparent 1px var(--gutter-spacing)
+        );
+      mask-image: linear-gradient(
+        90deg,
+        rgb(0 0 0 / 65%),
+        black calc(var(--gutter-width) / 3),
+        transparent var(--gutter-width) calc(100% - var(--gutter-width)),
+        black calc(100% - var(--gutter-width) / 3),
+        rgb(0 0 0 / 65%)
       );
+    }
+
+    .dark body::after {
+      --gutter-line: color-mix(in srgb, var(--foreground) 11%, transparent);
+      --gutter-spacing: 28px;
+    }
+  }
+
+  @media (forced-colors: active) {
+    body::before,
+    body::after {
+      display: none;
+    }
   }
 }
 
@@ -161,16 +205,22 @@
   }
 }
 
+@keyframes portfolio-content-enter {
+  from {
+    opacity: 0.7;
+    translate: 0 var(--content-enter-y, 28px);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
 @layer components {
   @media (prefers-reduced-motion: no-preference) {
-    [data-hero-enter],
-    [data-content-enter],
-    [data-revealed="true"] {
+    [data-hero-enter] {
       animation: portfolio-enter var(--enter-duration, 440ms)
         var(--ease-portfolio) var(--enter-delay, 0ms) backwards;
-    }
-
-    [data-hero-enter] {
       --enter-duration: 440ms;
       --enter-y: 32px;
     }
@@ -217,19 +267,23 @@
     }
 
     [data-content-enter],
+    [data-reveal="initial"],
+    [data-reveal="visible"] {
+      animation: portfolio-content-enter 420ms var(--ease-portfolio)
+        var(--enter-delay, 0ms) backwards;
+    }
+
+    [data-content-enter],
     [data-reveal-variant="content"] {
-      --enter-duration: 420ms;
-      --enter-y: 26px;
-      --enter-opacity: 0.76;
+      --content-enter-y: 22px;
     }
 
     [data-content-enter="media"] {
-      --enter-delay: 55ms;
-      --enter-scale: 0.99;
+      --enter-delay: 40ms;
     }
 
     [data-content-enter="body"] {
-      --enter-delay: 105ms;
+      --enter-delay: 80ms;
     }
   }
 }

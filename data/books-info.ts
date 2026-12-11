@@ -1,8 +1,11 @@
 import { StaticImageData } from "next/image";
 
 import Laws_of_Power from "@/assets/books/48_Laws_of_Power.jpg";
+import Atomic_habits from "@/assets/books/atomic-habits.jpg";
 import Bhagavad_Gita from "@/assets/books/Bhagavad_Gita.jpg";
 import Human_nature from "@/assets/books/Human_nature.jpg";
+import Learning_to_love_myself from "@/assets/books/learning-to-love-myself.jpg";
+import Master_your_emotions from "@/assets/books/master-your-emotions.png";
 import Rich_dad_Poor_dad from "@/assets/books/Rich_dad_Poor_dad.jpg";
 
 type BooksInfoType = {
@@ -16,7 +19,7 @@ type BooksInfoType = {
 };
 
 export const BooksInfo: BooksInfoType = {
-  "Power And Control": [
+  "Wisdom & Human Nature": [
     {
       id: 1,
       name: "Bhagavad Gita",
@@ -36,11 +39,26 @@ export const BooksInfo: BooksInfoType = {
       author: "Robert Greene",
       image: Human_nature,
     },
+  ],
+  "Personal Growth": [
     {
       id: 4,
-      name: "Rich Dad Poor Dad",
-      author: "Robert T. Kiyosaki",
-      image: Rich_dad_Poor_dad,
+      name: "Learning to love myself",
+      author: "Alex Aubrey",
+      image: Learning_to_love_myself,
+      tag: "Favorite",
+    },
+    {
+      id: 5,
+      name: "Atomic Habits",
+      author: "James Clear",
+      image: Atomic_habits,
+    },
+    {
+      id: 6,
+      name: "Master Your Emotions",
+      author: "Thibaut Meurisse",
+      image: Master_your_emotions,
     },
   ],
 };

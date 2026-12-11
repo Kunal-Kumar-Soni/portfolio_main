@@ -23,10 +23,10 @@ function ExperienceHeader({ experience }: { experience: ExperienceType }) {
     <span className="grid min-w-0 flex-1 gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start sm:gap-5">
       <span className="min-w-0">
         <span className="text-foreground block text-lg leading-snug font-semibold tracking-tight sm:text-xl">
-          {role}
+          {company}
         </span>
         <span className="text-muted-foreground mt-1 flex flex-wrap items-center gap-2 text-base font-medium">
-          {company}
+          {role}
           {status === "working" && (
             <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-sm font-medium text-emerald-700 dark:text-emerald-300">
               Working

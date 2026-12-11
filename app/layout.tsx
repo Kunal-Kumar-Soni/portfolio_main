@@ -147,6 +147,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
+        id="page-top"
         className={`${hankenGrotesk.variable} antialiased`}
         suppressHydrationWarning
       >

@@ -20,11 +20,14 @@ const Reveal = ({ children, className, variant }: RevealProps) => {
     const observer = (revealObserver ??= new IntersectionObserver(
       (entries, observer) => {
         for (const { isIntersecting, target } of entries) {
-          if (!isIntersecting) continue;
-          (target as HTMLDivElement).dataset.revealed = "true";
-          observer.unobserve(target);
+          // Initial and visible share the entrance so hydration does not replay it.
+          (target as HTMLDivElement).dataset.reveal = isIntersecting
+            ? "visible"
+            : "pending";
+          if (isIntersecting) observer.unobserve(target);
         }
       },
+      { rootMargin: "0px 0px 48px" },
     ));
 
     observer.observe(element);
@@ -32,7 +35,12 @@ const Reveal = ({ children, className, variant }: RevealProps) => {
   }, []);
 
   return (
-    <div ref={ref} className={className} data-reveal-variant={variant}>
+    <div
+      ref={ref}
+      className={className}
+      data-reveal="initial"
+      data-reveal-variant={variant}
+    >
       {children}
     </div>
   );

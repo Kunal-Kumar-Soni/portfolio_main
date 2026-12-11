@@ -12,6 +12,8 @@ import TechBadge from "@/components/ui/tech-badge";
 import { Button } from "../ui/button";
 import { LinksIcon } from "../ui/link-icon";
 
+const heroTechnologies = ["nodejs", "express", "mongodb", "react", "aws"];
+
 const practicalExperience = [
   { icon: Braces, label: "REST API development" },
   { icon: ShieldCheck, label: "Authentication integration" },
@@ -76,7 +78,7 @@ export default function HeroSection() {
               </h1>
 
               <p className="text-muted-foreground mt-0.5 text-sm sm:text-base">
-                Full Stack Developer
+                Full-Stack Developer
               </p>
             </div>
 
@@ -119,38 +121,24 @@ export default function HeroSection() {
         data-hero-enter="bio"
         className="border-border bg-card grid overflow-hidden rounded-2xl border shadow-xs md:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]"
       >
-        <p className="text-muted-foreground px-4 py-4 text-base leading-8 text-pretty sm:px-5 sm:text-[1.0625rem] md:self-center md:py-5">
-          <strong className="text-foreground font-semibold md:block md:max-w-sm md:text-2xl md:leading-snug md:tracking-tight md:text-balance">
+        <div className="min-w-0 px-4 py-4 sm:px-5 md:self-center md:py-5">
+          <p className="text-foreground text-lg leading-snug font-semibold tracking-tight md:max-w-sm md:text-2xl md:text-balance">
             I build and deploy{" "}
             <span className="md:whitespace-nowrap">
-              full-stack web applications
+              full-stack web applications with
             </span>
-          </strong>{" "}
-          <span className="md:sr-only">using</span>{" "}
-          <span className="md:border-border md:mt-3.5 md:flex md:flex-wrap md:items-center md:gap-1 md:border-t md:pt-3.5 md:[&_a]:gap-0.75 md:[&_a]:pr-1">
-            <span className="whitespace-nowrap">
-              <TechBadge tech="nodejs" />
-              <span className="md:sr-only">,</span>
-            </span>{" "}
-            <span className="whitespace-nowrap">
-              <TechBadge tech="express" />
-              <span className="md:sr-only">,</span>
-            </span>{" "}
-            <span className="whitespace-nowrap">
-              <TechBadge tech="mongodb" />
-              <span className="md:sr-only">,</span>
-            </span>{" "}
-            <span className="whitespace-nowrap">
-              <TechBadge tech="react" />
-              <span className="md:sr-only">,</span>
-            </span>{" "}
-            <span className="md:sr-only">and</span>{" "}
-            <span className="whitespace-nowrap">
-              <TechBadge tech="aws" />
-              <span className="md:sr-only">.</span>
-            </span>
-          </span>
-        </p>
+          </p>
+          <ul
+            aria-label="Technologies used"
+            className="border-border mt-3.5 flex flex-wrap items-center gap-1.5 border-t pt-3.5 md:gap-1 md:[&_a]:gap-0.75 md:[&_a]:pr-1"
+          >
+            {heroTechnologies.map((tech) => (
+              <li key={tech}>
+                <TechBadge tech={tech} />
+              </li>
+            ))}
+          </ul>
+        </div>
         <section
           aria-labelledby="practical-experience-heading"
           className="border-border bg-muted/40 border-t px-4 py-4 sm:px-5 md:border-t-0 md:border-l md:py-5"

@@ -1,14 +1,17 @@
-import { CiGlobe } from "react-icons/ci";
 import { FaGithub } from "react-icons/fa";
-import { FaArrowRightLong } from "react-icons/fa6";
 
 import Image from "next/image";
 import Link from "next/link";
 
-import { skillsIcon } from "@/components/ui/skills-icon";
-import { ProjectsCardInfoType } from "@/data/projects-cards-info";
+import { ArrowRight, Globe } from "lucide-react";
 
-import { Tooltip, TooltipContent, TooltipTrigger } from "../../ui/tooltip";
+import { skillsIcon } from "@/components/ui/skills-icon";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import type { ProjectsCardInfoType } from "@/data/projects-cards-info";
 
 export default function ProjectCard({
   title,
@@ -18,73 +21,78 @@ export default function ProjectCard({
   technologies,
   socialLinks,
 }: ProjectsCardInfoType) {
-  return (
-    <div className="group bg-card border-border motion-safe:ease-portfolio gap-6 rounded-xl border hover:shadow-md motion-safe:transition-transform motion-safe:duration-180 motion-safe:hover:-translate-y-0.5">
-      {/* Image */}
-      <Link
-        href={`/projects/${name}`}
-        className="relative block aspect-16/10 w-full cursor-pointer overflow-hidden rounded-t-xl"
-      >
-        <Image
-          src={image}
-          alt={title}
-          fill
-          className="motion-safe:ease-portfolio object-cover motion-safe:transition-transform motion-safe:duration-250 motion-safe:group-hover:scale-105"
-          sizes="(max-width: 768px) 100vw, 355px"
-        />
-      </Link>
+  const projectHref = `/projects/${name}`;
 
-      {/* Content */}
-      <div className="flex flex-1 flex-col justify-between p-6">
-        <div className="space-y-5">
-          <div className="flex justify-between">
-            <h3 className="font-hankenGrotesk text-xl font-semibold">
+  return (
+    <article className="group/card border-border bg-card hover:border-foreground/20 motion-safe:ease-portfolio relative isolate flex h-full min-w-0 flex-col overflow-hidden rounded-4xl border shadow-xs hover:shadow-md motion-safe:transition-[translate,border-color,box-shadow] motion-safe:duration-200 motion-safe:hover:-translate-y-0.5">
+      <div className="from-muted/75 to-card bg-linear-to-b p-2.5">
+        <div className="border-border bg-muted relative aspect-video overflow-hidden rounded-xl border shadow-sm">
+          <Image
+            src={image}
+            alt={`${title} application screenshot`}
+            fill
+            className="motion-safe:ease-portfolio object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover/card:scale-[1.025]"
+            sizes="(min-width: 768px) 336px, calc(100vw - 3.25rem)"
+          />
+        </div>
+      </div>
+
+      <div className="flex flex-1 flex-col px-3.5 pt-0.5 pb-3.5 sm:px-4 sm:pb-4">
+        <div className="flex items-center justify-between gap-2.5">
+          <h3 className="text-foreground min-w-0 text-xl leading-snug font-semibold tracking-tight sm:text-[1.375rem]">
+            <Link
+              href={projectHref}
+              className="focus-visible:after:ring-ring outline-none after:absolute after:inset-0 after:z-10 after:rounded-4xl focus-visible:after:ring-2 focus-visible:after:ring-inset"
+            >
               {title}
-            </h3>
-            {/* Live Demo & Github Icons */}
-            <div className="flex gap-3">
-              {socialLinks?.map((social, i) => (
-                <Tooltip key={i}>
-                  <TooltipTrigger
-                    className="text-muted-foreground hover:text-foreground cursor-pointer text-2xl transition"
-                    asChild
-                  >
+            </Link>
+          </h3>
+
+          <div className="flex shrink-0 items-center gap-1.5">
+            {socialLinks.map(({ label, link }) => {
+              const isGitHub = label.toLowerCase() === "github";
+              const action = isGitHub ? "GitHub" : label;
+              const Icon = isGitHub ? FaGithub : Globe;
+
+              return (
+                <Tooltip key={link}>
+                  <TooltipTrigger asChild>
                     <Link
+                      href={link}
+                      aria-label={`${title}: ${action}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      href={social.link}
+                      className="border-border bg-card text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-ring relative z-20 grid size-8 place-items-center rounded-lg border outline-none focus-visible:outline-2 focus-visible:outline-offset-2 motion-safe:transition-colors"
                     >
-                      {social.label === "Github" ? <FaGithub /> : <CiGlobe />}
+                      <Icon aria-hidden="true" className="size-4" />
                     </Link>
                   </TooltipTrigger>
-                  <TooltipContent>
-                    <p>{social?.label}</p>
-                  </TooltipContent>
+                  <TooltipContent sideOffset={6}>{action}</TooltipContent>
                 </Tooltip>
-              ))}
-            </div>
-          </div>
-
-          <p className="text-muted-foreground line-clamp-3 leading-relaxed tracking-wide">
-            {description}
-          </p>
-
-          {/* Tech stack */}
-          <div>
-            <h1 className="font-hankenGrotesk text-muted-foreground tracking-wide sm:text-base">
-              Technologies
-            </h1>
-            <div className="mt-2">{skillsIcon(technologies, "h-6 w-6", 3)}</div>
+              );
+            })}
           </div>
         </div>
 
-        <Link
-          href={`/projects/${name}`}
-          className="text-muted-foreground hover:text-primary mt-6 inline-flex cursor-pointer items-center gap-2 font-medium hover:underline"
-        >
-          View Details <FaArrowRightLong size={14} />
-        </Link>
+        <p className="text-muted-foreground mt-1.5 line-clamp-2 text-base leading-relaxed">
+          {description}
+        </p>
+
+        <div className="mt-auto flex items-center justify-between gap-2 pt-3">
+          {skillsIcon(
+            technologies,
+            "border-border bg-muted/40 hover:bg-accent relative z-20 inline-flex size-7 items-center justify-center rounded-md border p-1 outline-none focus-visible:ring-2 focus-visible:ring-ring motion-safe:transition-colors",
+            1,
+          )}
+
+          <span
+            aria-hidden="true"
+            className="border-border bg-muted text-foreground pointer-events-none grid size-7 shrink-0 place-items-center rounded-lg border opacity-0 group-focus-within/card:opacity-100 group-[:hover]/card:opacity-100 motion-safe:-translate-x-1 motion-safe:transition-[opacity,translate] motion-safe:duration-200 motion-safe:group-focus-within/card:translate-x-0 motion-safe:group-[:hover]/card:translate-x-0"
+          >
+            <ArrowRight className="size-4" />
+          </span>
+        </div>
       </div>
-    </div>
+    </article>
   );
 }

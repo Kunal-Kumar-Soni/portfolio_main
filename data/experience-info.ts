@@ -21,7 +21,7 @@ export const experienceInfo: ExperienceType[] = [
     points: [
       "Built responsive web applications for a client using Next.js and React, with layouts for mobile and desktop.",
       "Integrated REST APIs and authentication systems, handling dynamic data and real-world application logic.",
-      "Built reusable and scalable components to improve code maintainability and development efficiency.",
+      "Developed modular and reusable UI components to maintain a consistent and organized codebase.",
     ],
   },
   {

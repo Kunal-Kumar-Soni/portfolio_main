@@ -18,22 +18,14 @@ const Blog = () => {
       <Separator className="my-10" />
 
       {/* Cards */}
-      <div className="grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-6">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
         {blogCardInfo.map((blog) => (
           <Reveal
             key={blog.id}
             variant="content"
             className="grid md:even:[--enter-delay:55ms]"
           >
-            <BlogCard
-              id={blog.id}
-              name={blog.name}
-              title={blog.title}
-              createdAt={blog.createdAt}
-              description={blog.description}
-              image={blog.image}
-              types={blog.types}
-            />
+            <BlogCard {...blog} />
           </Reveal>
         ))}
       </div>

@@ -17,8 +17,7 @@ export const projectsCardInfo: ProjectsCardInfoType[] = [
     id: 1,
     title: "StorageApp",
     name: "storageapp",
-    description:
-      "A full-stack cloud storage platform that allows users to securely upload, manage, and access their files with scalable storage powered by AWS S3. Features subscription-based storage plans, payment integration with Razorpay, and automated CI/CD deployments.",
+    description: "Secure cloud file storage.",
     image: storageapp,
     technologies: [
       "react",
@@ -44,8 +43,7 @@ export const projectsCardInfo: ProjectsCardInfoType[] = [
     id: 2,
     title: "Tripping App",
     name: "tripping",
-    description:
-      "A modern and interactive trip planning application that helps users organize activities, manage timelines, and visualize routes on a map — all in a smooth drag-and-drop experience.",
+    description: "A web app for planning and organizing trips.",
 
     image: tripping,
     technologies: ["nextjs", "typescript", "tailwind", "firebase", "shadcn"],
