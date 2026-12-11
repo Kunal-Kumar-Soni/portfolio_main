@@ -8,7 +8,11 @@ const BooksSection = () => {
   return (
     <div className="mx-auto max-w-3xl px-4">
       {/* Heading */}
-      <div className="mb-6" data-content-enter="heading">
+      <div
+        data-scroll-top-boundary
+        className="mb-6"
+        data-content-enter="heading"
+      >
         <h1 className="font-hankenGrotesk text-center text-4xl font-bold">
           Books
         </h1>

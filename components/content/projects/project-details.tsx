@@ -28,7 +28,7 @@ const ProjectDetails = ({ slug }: { slug: string }) => {
         </Link>
       </Button>
 
-      <div className="space-y-5">
+      <div data-scroll-top-boundary className="space-y-5">
         {/* Image section */}
         <div
           data-content-enter="media"

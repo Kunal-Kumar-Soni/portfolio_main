@@ -34,7 +34,7 @@ const Quote = () => {
           <span className="from-muted-foreground/40 h-px w-7 bg-linear-to-r to-transparent sm:w-10" />
         </div>
 
-        <blockquote className="text-foreground max-w-[36rem] font-serif text-[1.375rem] leading-snug text-balance italic sm:text-[1.875rem]">
+        <blockquote className="text-foreground max-w-xl font-serif text-xl leading-snug text-balance italic sm:text-[1.625rem]">
           <p>{quoteInfo.quote}</p>
         </blockquote>
 

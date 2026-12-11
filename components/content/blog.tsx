@@ -7,7 +7,11 @@ import { Separator } from "../ui/separator";
 const Blog = () => {
   return (
     <div className="mx-auto max-w-3xl px-4">
-      <div className="mb-10" data-content-enter="heading">
+      <div
+        data-scroll-top-boundary
+        className="mb-10"
+        data-content-enter="heading"
+      >
         <h1 className="font-hankenGrotesk text-center text-4xl font-semibold tracking-tight sm:text-5xl">
           Blog
         </h1>

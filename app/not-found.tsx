@@ -8,7 +8,10 @@ import { Button } from "@/components/ui/button";
 export default function NotFound() {
   return (
     <Container>
-      <div className="mx-auto flex min-h-[70vh] max-w-3xl flex-col items-center justify-center px-4 text-center">
+      <div
+        data-scroll-top-boundary
+        className="mx-auto flex min-h-[70vh] max-w-3xl flex-col items-center justify-center px-4 text-center"
+      >
         {/* 404 Glow Effect Background */}
         <div className="relative">
           <h1 className="bg-linear-to-b from-gray-300 to-gray-500 bg-clip-text text-[140px] leading-none font-black tracking-tighter text-transparent select-none md:text-[180px] dark:from-gray-300 dark:to-gray-600">

@@ -10,7 +10,7 @@ const ExperienceSection = () => {
       className="mx-auto max-w-3xl px-4"
     >
       <Reveal variant="content">
-        <div className="mb-10">
+        <div data-scroll-top-boundary className="mb-10">
           <h1
             id="work-experience-heading"
             className="font-hankenGrotesk text-center text-4xl font-semibold tracking-tight sm:text-5xl"

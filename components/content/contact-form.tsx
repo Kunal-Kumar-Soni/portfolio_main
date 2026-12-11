@@ -39,7 +39,11 @@ export default function ContactForm() {
   return (
     <div className="mx-auto max-w-3xl px-4">
       {/* Header */}
-      <div data-content-enter="heading" className="mb-10">
+      <div
+        data-scroll-top-boundary
+        data-content-enter="heading"
+        className="mb-10"
+      >
         <h1 className="font-hankenGrotesk text-center text-4xl font-semibold tracking-tight sm:text-5xl">
           Contact
         </h1>

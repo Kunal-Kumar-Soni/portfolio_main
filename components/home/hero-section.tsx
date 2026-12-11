@@ -23,7 +23,10 @@ const practicalExperience = [
 
 export default function HeroSection() {
   return (
-    <section className="mx-auto max-w-3xl space-y-6 px-4">
+    <section
+      data-scroll-top-boundary
+      className="mx-auto max-w-3xl space-y-6 px-4"
+    >
       <div className="w-full">
         {/* Cover */}
         <div
