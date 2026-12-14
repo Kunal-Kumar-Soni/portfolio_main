@@ -7,7 +7,7 @@ export const BlogOverview = ({
 }) => {
   return (
     <div className="space-y-4">
-      <h1 className="font-hankenGrotesk text-3xl font-semibold">{title}</h1>
+      <h1 className="font-bricolage text-3xl font-semibold">{title}</h1>
       <div className="text-muted-foreground space-y-4">
         {data.map((d, i) => (
           <p key={i} className="text-lg tracking-wide">

@@ -43,7 +43,7 @@ export const projectsCardInfo: ProjectsCardInfoType[] = [
     id: 2,
     title: "Tripping App",
     name: "tripping",
-    description: "A web app for planning and organizing trips.",
+    description: "A travel planning platform.",
 
     image: tripping,
     technologies: ["nextjs", "typescript", "tailwind", "firebase", "shadcn"],

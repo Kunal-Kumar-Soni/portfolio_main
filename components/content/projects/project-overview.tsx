@@ -7,7 +7,7 @@ export const ProjectOverview = ({
 }) => {
   return (
     <div>
-      <h1 className="font-hankenGrotesk text-3xl font-semibold">{title}</h1>
+      <h1 className="font-bricolage text-3xl font-semibold">{title}</h1>
       <ul className="mt-4 flex flex-col pl-10">
         {data?.map((item, i) => (
           <li

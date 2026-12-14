@@ -17,7 +17,7 @@ const Quote = () => {
   return (
     <section
       aria-labelledby="quote-heading"
-      className="font-hankenGrotesk mx-auto max-w-3xl px-4"
+      className="font-bricolage mx-auto max-w-3xl px-4"
     >
       <Separator className="mb-6" />
 

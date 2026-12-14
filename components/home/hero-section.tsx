@@ -133,7 +133,7 @@ export default function HeroSection() {
           </p>
           <ul
             aria-label="Technologies used"
-            className="border-border mt-3.5 flex flex-wrap items-center gap-1.5 border-t pt-3.5 md:gap-1 md:[&_a]:gap-0.75 md:[&_a]:pr-1"
+            className="border-border mt-3.5 flex flex-wrap items-center gap-1.5 border-t pt-3.5 md:gap-0.5 md:[&_a]:gap-0.75 md:[&_a]:pr-1"
           >
             {heroTechnologies.map((tech) => (
               <li key={tech}>

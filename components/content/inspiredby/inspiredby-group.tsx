@@ -7,7 +7,7 @@ export const InspiredbyGroup = ({ title, data }: InspirationGroupPropsType) => {
   return (
     <section aria-label={title} className="mt-12">
       <Reveal variant="content" className="mb-5">
-        <h2 className="font-hankenGrotesk text-2xl font-semibold">{title}</h2>
+        <h2 className="font-bricolage text-2xl font-semibold">{title}</h2>
       </Reveal>
 
       <ul className="grid grid-cols-2 gap-3 sm:gap-4">

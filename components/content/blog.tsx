@@ -12,7 +12,7 @@ const Blog = () => {
         className="mb-10"
         data-content-enter="heading"
       >
-        <h1 className="font-hankenGrotesk text-center text-4xl font-semibold tracking-tight sm:text-5xl">
+        <h1 className="font-bricolage text-center text-4xl font-semibold tracking-tight sm:text-5xl">
           Blog
         </h1>
         <p className="text-muted-foreground mt-4 text-center text-lg">

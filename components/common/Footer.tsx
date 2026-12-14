@@ -4,7 +4,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="font-hankenGrotesk mx-auto max-w-3xl px-4 py-10">
+    <footer className="font-bricolage mx-auto max-w-3xl px-4 py-10">
       <Separator />
       <p className="text-muted-foreground mt-4 text-center">
         © {currentYear}{" "}

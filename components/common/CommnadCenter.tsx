@@ -60,7 +60,7 @@ export function CommandCenter() {
         <Search aria-hidden="true" className="size-4" strokeWidth={1.8} />
         <kbd
           aria-hidden="true"
-          className="border-border/90 bg-background hidden rounded-md border px-1 py-0.5 font-sans text-[10px] leading-none font-medium whitespace-nowrap sm:inline-block"
+          className="border-border/90 bg-background font-bricolage hidden rounded-md border px-1 py-0.5 text-[10px] leading-none font-medium whitespace-nowrap sm:inline-block"
         >
           Ctrl K
         </kbd>

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Hanken_Grotesk } from "next/font/google";
+import { Bricolage_Grotesque } from "next/font/google";
 
 import Footer from "@/components/common/Footer";
 import { HapticHandler } from "@/components/common/HapticHandler";
@@ -10,57 +10,26 @@ import { ThemeProvider } from "@/components/common/ThemeProvider";
 
 import "./globals.css";
 
-const hankenGrotesk = Hanken_Grotesk({
-  variable: "--font-hankenGrotesk",
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
+  variable: "--bricolage-font-family",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://kunalkumarsoni.in"),
 
-  title: "Kunal Kumar Soni - Full Stack Developer",
   icons: {
     icon: "/favicon.ico",
   },
-  description:
-    "Kunal Kumar Soni is a Full Stack Developer specializing in React, Next.js, TypeScript, Node.js, Express.js, MongoDB, and modern web technologies. Explore his portfolio, projects, and experience.",
-
   applicationName: "Kunal Kumar Soni",
 
   appleWebApp: {
     title: "Kunal Kumar Soni",
   },
-  keywords: [
-    "Kunal Kumar Soni",
-    "Kunal Kumar Soni Developer",
-    "Kunal Kumar Soni Portfolio",
-    "Full Stack Developer",
-    "Full Stack Developer India",
-    "Full Stack Web Developer",
-    "Software Developer",
-    "Web Developer",
-    "Frontend Developer",
-    "Backend Developer",
-    "Next.js Developer",
-    "React Developer",
-    "Node.js Developer",
-    "Express.js Developer",
-    "TypeScript Developer",
-    "JavaScript Developer",
-    "MongoDB Developer",
-    "Full Stack Developer Portfolio",
-    "Web Developer Portfolio",
-  ],
-
   authors: [{ name: "Kunal Kumar Soni", url: "https://kunalkumarsoni.in" }],
   creator: "Kunal Kumar Soni",
   publisher: "Kunal Kumar Soni",
   category: "technology",
-
-  alternates: {
-    canonical: "https://kunalkumarsoni.in",
-  },
 
   robots: {
     index: true,
@@ -72,32 +41,6 @@ export const metadata: Metadata = {
       "max-image-preview": "large",
       "max-snippet": -1,
     },
-  },
-
-  openGraph: {
-    title: "Kunal Kumar Soni - Full Stack Developer",
-    description:
-      "Full Stack Developer building modern and scalable web applications with React, Next.js, TypeScript, Node.js, Express.js, and MongoDB.",
-    url: "https://kunalkumarsoni.in",
-    siteName: "Kunal Kumar Soni",
-    locale: "en_IN",
-    type: "website",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Kunal Kumar Soni - Full Stack Developer",
-      },
-    ],
-  },
-
-  twitter: {
-    card: "summary_large_image",
-    title: "Kunal Kumar Soni - Full Stack Developer",
-    description:
-      "Full Stack Developer building modern and scalable web applications with React, Next.js, TypeScript, Node.js, Express.js, and MongoDB.",
-    images: ["/og-image.png"],
   },
 };
 
@@ -148,7 +91,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body
         id="page-top"
-        className={`${hankenGrotesk.variable} antialiased`}
+        className={`${bricolage.variable} font-bricolage antialiased`}
         suppressHydrationWarning
       >
         <script

@@ -25,7 +25,7 @@ export default function Feedback() {
 
       {/* Heading */}
       <div className="mb-6">
-        <h1 className="font-hankenGrotesk text-3xl font-bold">Feedback</h1>
+        <h1 className="font-bricolage text-3xl font-bold">Feedback</h1>
       </div>
 
       <div className="bg-card w-full">

@@ -1,46 +1,73 @@
 import Link from "next/link";
 
-import { Home } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 
 import Container from "@/components/common/Container";
 import { Button } from "@/components/ui/button";
 
+export const metadata = {
+  title: "404 · Page not found | Kunal Kumar Soni",
+  description:
+    "This page could not be found. Return to Kunal Kumar Soni’s portfolio or explore his work.",
+  robots: { index: false, follow: true },
+};
+
 export default function NotFound() {
   return (
     <Container>
-      <div
+      <main
         data-scroll-top-boundary
-        className="mx-auto flex min-h-[70vh] max-w-3xl flex-col items-center justify-center px-4 text-center"
+        className="mx-auto flex min-h-[70svh] max-w-3xl flex-col items-center justify-center px-4 py-10 text-center"
       >
-        {/* 404 Glow Effect Background */}
-        <div className="relative">
-          <h1 className="bg-linear-to-b from-gray-300 to-gray-500 bg-clip-text text-[140px] leading-none font-black tracking-tighter text-transparent select-none md:text-[180px] dark:from-gray-300 dark:to-gray-600">
-            404
-          </h1>
-          <div className="absolute inset-0 flex items-center justify-center">
-            <p className="mt-8 text-2xl font-bold text-gray-900 md:text-3xl dark:text-white">
-              Lost in Space?
-            </p>
+        <div
+          aria-hidden="true"
+          data-content-enter="media"
+          className="@container aspect-7/3 w-full max-w-140 bg-[url('/orbit.svg')] bg-contain bg-center bg-no-repeat select-none"
+        >
+          <div className="from-foreground to-foreground/65 flex h-full items-center justify-between bg-linear-to-b bg-clip-text px-[8%] text-[36cqw] leading-none font-extrabold text-transparent">
+            <span>4</span>
+            <span>4</span>
           </div>
         </div>
 
-        {/* Content Area */}
-        <div className="mt-4 space-y-6">
-          <p className="mx-auto max-w-md text-lg text-gray-600 dark:text-gray-400">
-            Oops! The page you are looking for doesn&lsquo;t exist or has been
-            moved to another galaxy.
+        <div data-content-enter="body" className="mt-6">
+          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
+            <span className="sr-only">404 — </span>Page not found
+          </h1>
+          <p className="text-muted-foreground mt-2 text-base text-balance sm:text-lg">
+            Looks like this page drifted out of orbit.
           </p>
-          {/* Buttons */}
-          <div className="flex flex-col items-center justify-center gap-4 pt-4 sm:flex-row">
-            <Button asChild>
+          <div className="mt-6 flex flex-wrap justify-center gap-2 text-sm sm:gap-3 sm:text-base">
+            <Button
+              asChild
+              size="lg"
+              className="group h-11 rounded-xl max-sm:has-[>svg]:px-3"
+            >
               <Link href="/">
-                <Home size={18} />
-                Go Back Home
+                <ArrowLeft
+                  aria-hidden="true"
+                  className="motion-safe:transition-transform motion-safe:group-hover:-translate-x-0.5"
+                />
+                Back home
+              </Link>
+            </Button>
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="group h-11 rounded-xl max-sm:has-[>svg]:px-3"
+            >
+              <Link href="/work">
+                View work
+                <ArrowRight
+                  aria-hidden="true"
+                  className="motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5"
+                />
               </Link>
             </Button>
           </div>
         </div>
-      </div>
+      </main>
     </Container>
   );
 }

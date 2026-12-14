@@ -13,9 +13,7 @@ const BooksSection = () => {
         className="mb-6"
         data-content-enter="heading"
       >
-        <h1 className="font-hankenGrotesk text-center text-4xl font-bold">
-          Books
-        </h1>
+        <h1 className="font-bricolage text-center text-4xl font-bold">Books</h1>
         <p className="text-muted-foreground mt-4 text-center text-lg">
           Books that have shaped my thinking, learning, and personal growth.
         </p>

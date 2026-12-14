@@ -1,4 +1,5 @@
 "use client";
+
 import { useEffect, useState } from "react";
 import { GitHubCalendar } from "react-github-calendar";
 
@@ -25,9 +26,7 @@ const GithubActivity = () => {
 
       {/* Heading */}
       <div className="mb-6">
-        <h1 className="font-hankenGrotesk text-3xl font-bold">
-          GitHub Activity
-        </h1>
+        <h1 className="font-bricolage text-3xl font-bold">GitHub Activity</h1>
       </div>
 
       <div className="bg-background py-2">

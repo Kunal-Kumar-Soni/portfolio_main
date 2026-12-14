@@ -6,7 +6,7 @@
     <a href="https://www.kunalkumarsoni.in/"><strong>Live portfolio</strong></a>
     · <a href="https://www.kunalkumarsoni.in/work">Work</a>
     · <a href="https://www.kunalkumarsoni.in/blog">Blog</a>
-    · <a href="https://www.kunalkumarsoni.in/resume">Résumé</a>
+    · <a href="https://www.kunalkumarsoni.in/resume">Resume</a>
   </p>
 </div>
 
@@ -19,7 +19,7 @@
 - **Project case studies** show screenshots, technologies, what prompted each build, and the challenges I worked through. Visitors can try the live demos or explore the source code from the project pages.
 - The **blog** is where I write about my path into coding, how I learn new tools, and what I take away from building projects. Posts are organized with topic labels and publication dates.
 - **Books and Inspired By** share the books that shaped my thinking and the qualities I admire in real people and fictional characters.
-- Visitors can **read my résumé** in an embedded PDF viewer and **get in touch** through a contact form with field validation, a send confirmation, and email delivery through Resend.
+- Visitors can **read my resume** in an embedded PDF viewer and **get in touch** through a contact form with field validation, a send confirmation, and email delivery through Resend.
 - The site has **light and dark themes** and respects reduced-motion preferences. Press `Ctrl + K` to jump to a page or `Ctrl + D` to switch themes. A scroll-to-top button appears after you pass the opening section.
 
 ## Built with

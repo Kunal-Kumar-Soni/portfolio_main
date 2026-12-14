@@ -1,8 +1,12 @@
-import { Metadata } from "next";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 
 import Container from "@/components/common/Container";
 import ProjectDetails from "@/components/content/projects/project-details";
-import { projectsCardInfo } from "@/data/projects-cards-info";
+import { projectInfos } from "@/data/projects-info";
+import { pageMetadata } from "@/lib/metadata";
+
+export const dynamicParams = false;
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -10,17 +14,15 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const project = projectsCardInfo.find((p) => p.name === slug);
+  const project = projectInfos.find((p) => p.name === slug);
 
-  return {
-    title: project
-      ? `${project.name[0].toUpperCase() + project.name.slice(1)} - Project Overview`
-      : "Project - Overview",
-  };
+  if (!project) notFound();
+
+  return pageMetadata({ ...project, path: `/projects/${slug}` });
 }
 
 export const generateStaticParams = () => {
-  return projectsCardInfo.map((project) => ({ slug: project.name }));
+  return projectInfos.map((project) => ({ slug: project.name }));
 };
 
 const page = async ({ params }: { params: Promise<{ slug: string }> }) => {

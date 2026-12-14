@@ -13,7 +13,7 @@ const ExperienceSection = () => {
         <div data-scroll-top-boundary className="mb-10">
           <h1
             id="work-experience-heading"
-            className="font-hankenGrotesk text-center text-4xl font-semibold tracking-tight sm:text-5xl"
+            className="font-bricolage text-center text-4xl font-semibold tracking-tight sm:text-5xl"
           >
             Work Experience
           </h1>

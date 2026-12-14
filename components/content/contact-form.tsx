@@ -44,7 +44,7 @@ export default function ContactForm() {
         data-content-enter="heading"
         className="mb-10"
       >
-        <h1 className="font-hankenGrotesk text-center text-4xl font-semibold tracking-tight sm:text-5xl">
+        <h1 className="font-bricolage text-center text-4xl font-semibold tracking-tight sm:text-5xl">
           Contact
         </h1>
         <p className="text-muted-foreground mt-4 text-center text-lg">
@@ -119,7 +119,7 @@ export default function ContactForm() {
                   <input
                     id="phone"
                     type="tel"
-                    placeholder="+1 XXX XXX XXXX"
+                    placeholder="+91 XXX XXX XXXX"
                     className={`border-border mt-1 w-full rounded-lg border bg-zinc-50 px-4 py-2.5 transition outline-none focus:border-transparent focus:ring-2 dark:bg-zinc-900 ${
                       errors?.phone
                         ? "border-red-400 focus:ring-red-400"

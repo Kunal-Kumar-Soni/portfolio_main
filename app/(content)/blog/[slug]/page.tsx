@@ -1,8 +1,12 @@
-import { Metadata } from "next";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 
 import Container from "@/components/common/Container";
 import BlogDetails from "@/components/content/blog/blog-details";
-import { blogCardInfo } from "@/data/blog-card-info";
+import { blogsInfo } from "@/data/blog-info";
+import { pageMetadata } from "@/lib/metadata";
+
+export const dynamicParams = false;
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -10,17 +14,15 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const blog = blogCardInfo.find((b) => b.name === slug);
+  const blog = blogsInfo.find((b) => b.name === slug);
 
-  return {
-    title: blog
-      ? `${blog.name[0].toUpperCase() + blog.name.slice(1)} - Blog Overview`
-      : "Blog - Overview",
-  };
+  if (!blog) notFound();
+
+  return pageMetadata({ ...blog, path: `/blog/${slug}`, type: "article" });
 }
 
 export const generateStaticParams = () => {
-  return blogCardInfo.map((blog) => ({ slug: blog.name }));
+  return blogsInfo.map((blog) => ({ slug: blog.name }));
 };
 
 const page = async ({ params }: { params: Promise<{ slug: string }> }) => {

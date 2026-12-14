@@ -13,7 +13,7 @@ const InspiredbySection = () => {
         className="mb-6"
         data-content-enter="heading"
       >
-        <h1 className="font-hankenGrotesk text-center text-4xl font-bold">
+        <h1 className="font-bricolage text-center text-4xl font-bold">
           Inspired By
         </h1>
         <p className="text-muted-foreground mt-4 text-center text-lg">

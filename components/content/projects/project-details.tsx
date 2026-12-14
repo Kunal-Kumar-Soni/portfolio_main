@@ -45,7 +45,7 @@ const ProjectDetails = ({ slug }: { slug: string }) => {
         </div>
         {/* Content Section */}
         <div data-content-enter="body" className="mt-10 space-y-5">
-          <h1 className="font-hankenGrotesk text-4xl font-bold md:text-5xl">
+          <h1 className="font-bricolage text-4xl font-bold md:text-5xl">
             {projectData.title}
           </h1>
           <p className="text-muted-foreground text-lg">
@@ -66,7 +66,7 @@ const ProjectDetails = ({ slug }: { slug: string }) => {
               <p className="text-muted-foreground text-[11px] tracking-widest uppercase">
                 {key}
               </p>
-              <p className="font-hankenGrotesk mt-1 text-base font-semibold">
+              <p className="font-bricolage mt-1 text-base font-semibold">
                 {value}
               </p>
             </div>
@@ -102,7 +102,7 @@ const ProjectDetails = ({ slug }: { slug: string }) => {
       <Separator className="my-10" />
 
       <Reveal variant="content" className="mb-10">
-        <h1 className="font-hankenGrotesk text-3xl font-bold md:text-4xl">
+        <h1 className="font-bricolage text-3xl font-bold md:text-4xl">
           {projectData?.bio}
         </h1>
       </Reveal>

@@ -31,6 +31,7 @@ export const skillsIcon = (
                 <Link
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={label}
                   className={className}
                   href={link}
                 >

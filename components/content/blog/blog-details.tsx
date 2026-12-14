@@ -57,7 +57,7 @@ const BlogDetails = ({ slug }: { slug: string }) => {
             ))}
           </div>
 
-          <h1 className="font-hankenGrotesk text-4xl font-bold md:text-5xl">
+          <h1 className="font-bricolage text-4xl font-bold md:text-5xl">
             {blogsData.title}
           </h1>
           <p className="text-muted-foreground text-lg">

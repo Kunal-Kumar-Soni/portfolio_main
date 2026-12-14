@@ -8,6 +8,14 @@ import HeroSection from "@/components/home/hero-section";
 import PersonalSection from "@/components/home/personal-section";
 import ProjectSection from "@/components/home/project/project-section";
 import SkillSection from "@/components/home/skills-section";
+import { pageMetadata } from "@/lib/metadata";
+
+export const metadata = pageMetadata({
+  path: "/",
+  title: "Full Stack Developer",
+  description:
+    "Explore Kunal Kumar Soni’s full-stack projects, work experience, and writing on building web apps with Next.js, TypeScript, Node.js, MongoDB, and AWS.",
+});
 
 const page = () => {
   return (
